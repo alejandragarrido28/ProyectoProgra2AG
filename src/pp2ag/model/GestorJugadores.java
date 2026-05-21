@@ -6,9 +6,11 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Almacén de jugadores basado en arreglo extensible (copia a nuevo arreglo al crecer).
+ * Almacén en memoria: jugadores (arreglo), logs y partidas.
  */
-public class GestorJugadores {
+public class GestorJugadores implements AlmacenamientoDatos {
+
+    private final List<RegistroPartida> partidas = new ArrayList<>();
 
     private static final int CAPACIDAD_INICIAL = 16;
     private Jugador[] jugadores = new Jugador[CAPACIDAD_INICIAL];
@@ -88,5 +90,41 @@ public class GestorJugadores {
 
     public synchronized int getCantidad() {
         return cantidad;
+    }
+
+    @Override
+    public synchronized void registrarResultadoPartida(Jugador ganador, Jugador perdedor, String mensajeLog) {
+        if (ganador == null || perdedor == null || mensajeLog == null) {
+            return;
+        }
+        ganador.sumarPuntos(3);
+        ganador.registrarEnLog(mensajeLog);
+        perdedor.registrarEnLog(mensajeLog);
+        partidas.add(0, new RegistroPartida(
+                ganador.getUsuario(), perdedor.getUsuario(), mensajeLog));
+    }
+
+    @Override
+    public synchronized List<String> obtenerLogsJugador(String usuario) {
+        Jugador j = buscarPorUsuario(usuario);
+        if (j == null) {
+            return new ArrayList<>();
+        }
+        return new ArrayList<>(j.getLogUltimosJuegos());
+    }
+
+    @Override
+    public synchronized List<RegistroPartida> listarPartidasJugador(String usuario) {
+        List<RegistroPartida> out = new ArrayList<>();
+        if (usuario == null) {
+            return out;
+        }
+        for (RegistroPartida p : partidas) {
+            if (p.getUsuarioGanador().equalsIgnoreCase(usuario)
+                    || p.getUsuarioPerdedor().equalsIgnoreCase(usuario)) {
+                out.add(p);
+            }
+        }
+        return out;
     }
 }

@@ -23,7 +23,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
 import pp2ag.AppContexto;
 import pp2ag.model.CredencialesInvalidasException;
-import pp2ag.model.GestorJugadores;
+import pp2ag.model.AlmacenamientoDatos;
 import pp2ag.model.Jugador;
 import pp2ag.model.ValidadorRegistro;
 import pp2ag.util.OrdenadorRanking;
@@ -33,7 +33,7 @@ import pp2ag.util.OrdenadorRanking;
  */
 public class VentanaMenuPrincipal extends JFrame {
 
-    private final GestorJugadores gestor = AppContexto.JUGADORES;
+    private final AlmacenamientoDatos almacen = AppContexto.DATOS;
     private final Jugador sesion;
 
     public VentanaMenuPrincipal(Jugador sesion) {
@@ -71,7 +71,7 @@ public class VentanaMenuPrincipal extends JFrame {
     }
 
     private void onJugar(ActionEvent e) {
-        List<Jugador> rivales = gestor.listarActivosExcepto(sesion);
+        List<Jugador> rivales = almacen.listarActivosExcepto(sesion);
         if (rivales.isEmpty()) {
             JOptionPane.showMessageDialog(this,
                     "No hay otros jugadores registrados. No se puede iniciar la partida.",
@@ -120,7 +120,7 @@ public class VentanaMenuPrincipal extends JFrame {
     }
 
     private void mostrarRanking() {
-        List<Jugador> lista = gestor.listarActivosParaRanking();
+        List<Jugador> lista = almacen.listarActivosParaRanking();
         Jugador[] arr = lista.toArray(Jugador[]::new);
         new OrdenadorRanking().ordenarPorPuntosDesc(arr, arr.length);
         StringBuilder sb = new StringBuilder();
@@ -137,7 +137,7 @@ public class VentanaMenuPrincipal extends JFrame {
 
     private void mostrarYDescargarLogs(JDialog parent) {
         StringBuilder sb = new StringBuilder();
-        for (String linea : sesion.getLogUltimosJuegos()) {
+        for (String linea : almacen.obtenerLogsJugador(sesion.getUsuario())) {
             sb.append(linea).append(System.lineSeparator());
         }
         if (sb.length() == 0) {
@@ -279,7 +279,7 @@ public class VentanaMenuPrincipal extends JFrame {
             return;
         }
         sesion.setActivo(false);
-        gestor.eliminar(sesion);
+        almacen.eliminar(sesion);
         JOptionPane.showMessageDialog(perfil, "Cuenta eliminada.");
         perfil.dispose();
         dispose();

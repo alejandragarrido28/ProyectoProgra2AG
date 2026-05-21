@@ -14,7 +14,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
 import pp2ag.AppContexto;
 import pp2ag.model.CredencialesInvalidasException;
-import pp2ag.model.GestorJugadores;
+import pp2ag.model.AlmacenamientoDatos;
 import pp2ag.model.Jugador;
 import pp2ag.model.ValidadorRegistro;
 
@@ -23,7 +23,7 @@ import pp2ag.model.ValidadorRegistro;
  */
 public class VentanaInicio extends JFrame {
 
-    private final GestorJugadores gestor = AppContexto.JUGADORES;
+    private final AlmacenamientoDatos almacen = AppContexto.DATOS;
 
     public VentanaInicio() {
         super("Xiangqi");
@@ -77,7 +77,7 @@ public class VentanaInicio extends JFrame {
             return;
         }
         try {
-            Jugador j = gestor.autenticar(usuario.getText().trim(), new String(pass.getPassword()));
+            Jugador j = almacen.autenticar(usuario.getText().trim(), new String(pass.getPassword()));
             abrirMenuPrincipal(j);
         } catch (CredencialesInvalidasException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -104,7 +104,7 @@ public class VentanaInicio extends JFrame {
             ValidadorRegistro.validarUsuario(usuario.getText().trim());
             ValidadorRegistro.validarPasswordNueva(new String(pass.getPassword()));
             Jugador j = new Jugador(usuario.getText().trim(), new String(pass.getPassword()));
-            gestor.registrar(j);
+            almacen.registrar(j);
             JOptionPane.showMessageDialog(this, "Registro exitoso. Entrando al menú principal.");
             abrirMenuPrincipal(j);
         } catch (CredencialesInvalidasException ex) {

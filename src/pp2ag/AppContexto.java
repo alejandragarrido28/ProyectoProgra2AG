@@ -1,13 +1,17 @@
 package pp2ag;
 
+import pp2ag.model.AlmacenamientoDatos;
 import pp2ag.model.GestorJugadores;
 
 /**
- * Contexto global simple para el curso (sin inyección de dependencias).
+ * Contexto global: acceso a almacenamiento mediante interfaz.
  */
 public final class AppContexto {
 
-    public static final GestorJugadores JUGADORES = new GestorJugadores();
+    public static final AlmacenamientoDatos DATOS = new GestorJugadores();
+
+    /** Alias para compatibilidad con código que use JUGADORES. */
+    public static final AlmacenamientoDatos JUGADORES = DATOS;
 
     private AppContexto() {
     }

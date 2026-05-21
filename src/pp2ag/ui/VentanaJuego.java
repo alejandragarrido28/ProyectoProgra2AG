@@ -9,6 +9,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
+import pp2ag.AppContexto;
 import pp2ag.model.Jugador;
 import pp2ag.xiangqi.Bando;
 import pp2ag.xiangqi.PartidaXiangqi;
@@ -105,9 +106,7 @@ public class VentanaJuego extends JFrame {
                 : partida.getJugadorBlanco();
         String log = "JUGADOR " + ganador.getUsuario().toUpperCase() + " VENCIO A JUGADOR "
                 + perdedor.getUsuario().toUpperCase() + ", FELICIDADES HAS GANADO 3 PUNTOS";
-        ganador.sumarPuntos(3);
-        ganador.registrarEnLog(log);
-        perdedor.registrarEnLog(log);
+        AppContexto.DATOS.registrarResultadoPartida(ganador, perdedor, log);
         JOptionPane.showMessageDialog(this, log, "Fin de partida", JOptionPane.INFORMATION_MESSAGE);
         dispose();
     }
@@ -128,9 +127,7 @@ public class VentanaJuego extends JFrame {
         Jugador ganador = quien == Bando.BLANCO ? partida.getJugadorAzul() : partida.getJugadorBlanco();
         String log = "JUGADOR " + retirado.getUsuario().toUpperCase() + " SE HA RETIRADO, FELICITACIONES JUGADOR "
                 + ganador.getUsuario().toUpperCase() + ", HAS GANADO 3 PUNTOS";
-        ganador.sumarPuntos(3);
-        ganador.registrarEnLog(log);
-        retirado.registrarEnLog(log);
+        AppContexto.DATOS.registrarResultadoPartida(ganador, retirado, log);
         partida.setTerminada(true);
         JOptionPane.showMessageDialog(this, log, "Fin de partida", JOptionPane.INFORMATION_MESSAGE);
         dispose();
